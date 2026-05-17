@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}课程评价 - 高校课程推荐系统{% endblock %}
+{% block content %}
+<h4 class="mb-4">课程评价</h4>
+<div class="list-group">
+    {% for r in reviews %}
+    <div class="list-group-item">
+        <div class="d-flex w-100 justify-content-between">
+            <span>@{{ r.user.username }}</span>
+            <small class="text-muted">{{ r.create_time|date:"Y-m-d H:i" }} · {{ r.rating }} 星</small>
+        </div>
+        <p class="mb-0 mt-1">{{ r.content|default:"—" }}</p>
+    </div>
+    {% empty %}
+    <div class="list-group-item text-muted">暂无评价</div>
+    {% endfor %}
+</div>
+{% endblock %}

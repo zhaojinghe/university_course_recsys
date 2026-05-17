@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}全部课程 - 高校课程推荐系统{% endblock %}
+{% block content %}
+<h4 class="mb-4">全部课程</h4>
+<form class="row g-2 mb-4" method="get" action="{% url 'courses:list' %}">
+    <div class="col-auto">
+        <input type="text" name="keyword" class="form-control" placeholder="搜索课程名称" value="{{ keyword }}">
+    </div>
+    <div class="col-auto">
+        <select name="type_id" class="form-select">
+            <option value="">全部类型</option>
+            {% for t in types %}
+            <option value="{{ t.id }}" {% if type_id == t.id|stringformat:"s" %}selected{% endif %}>{{ t.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-auto"><button type="submit" class="btn btn-primary">搜索</button></div>
+</form>
+<div class="row g-4">
+    {% for course in page %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <a href="{% url 'courses:detail' course.id %}" class="text-decoration-none text-dark">
+                <div class="card-body">
+                    <h6 class="card-title">{{ course.name }}</h6>
+                    <p class="small text-muted mb-1">{{ course.type.name }} · {{ course.teacher|default:"—" }}</p>
+                    <p class="small text-muted mb-0">学分 {{ course.credit|default:"—" }} · {{ course.duration_hours|default:"—" }} 学时</p>
+                </div>
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12"><p class="text-muted">暂无课程</p></div>
+    {% endfor %}
+</div>
+{% if page.has_other_pages %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if page.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}{% if keyword %}&keyword={{ keyword }}{% endif %}{% if type_id %}&type_id={{ type_id }}{% endif %}">上一页</a></li>{% endif %}
+        <li class="page-item disabled"><span class="page-link">第 {{ page.number }} / {{ page.paginator.num_pages }} 页</span></li>
+        {% if page.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}{% if keyword %}&keyword={{ keyword }}{% endif %}{% if type_id %}&type_id={{ type_id }}{% endif %}">下一页</a></li>{% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

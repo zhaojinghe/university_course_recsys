@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - 交流社区{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'community:list' %}">社区</a></li>
+        <li class="breadcrumb-item active">{{ post.title|truncatewords:8 }}</li>
+    </ol>
+</nav>
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">{{ post.title }}</h5>
+        <p class="small text-muted">@{{ post.user.username }} · {{ post.create_time|date:"Y-m-d H:i" }}</p>
+        <p class="card-text">{{ post.content|linebreaks }}</p>
+    </div>
+</div>
+<h6 class="mb-3">回复 ({{ replies.count }})</h6>
+{% for r in replies %}
+<div class="card mb-2">
+    <div class="card-body py-2">
+        <p class="mb-0 small">{{ r.content }}</p>
+        <small class="text-muted">@{{ r.user.username }} · {{ r.create_time|date:"Y-m-d H:i" }}</small>
+    </div>
+</div>
+{% endfor %}
+<div class="card">
+    <div class="card-body">
+        <form method="post" action="{% url 'community:reply' post.id %}">
+            {% csrf_token %}
+            <div class="mb-2"><textarea name="content" class="form-control" rows="3" placeholder="写下你的回复..." required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-sm">发表回复</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

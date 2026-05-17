@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}考试结果 - 高校课程推荐系统{% endblock %}
+{% block content %}
+<div class="card text-center mb-4">
+    <div class="card-body py-5">
+        <h5 class="card-title">{{ record.exam.title }}</h5>
+        <p class="display-6 text-primary">{{ record.score }} 分</p>
+        <p class="text-muted">提交时间：{{ record.submit_time|date:"Y-m-d H:i" }}</p>
+        <a href="{% url 'exams:list' %}" class="btn btn-primary">返回考试列表</a>
+    </div>
+</div>
+{% endblock %}

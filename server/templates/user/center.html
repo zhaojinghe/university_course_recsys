@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}个人中心 - 高校课程推荐系统{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    {% if user.avatar %}
+                    <img src="{{ user.avatar }}" alt="头像" class="rounded-circle" style="width:100px;height:100px;object-fit:cover">
+                    {% else %}
+                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center text-white" style="width:100px;height:100px;font-size:2.5rem"><i class="bi bi-person"></i></div>
+                    {% endif %}
+                </div>
+                <h5 class="card-title">{% if user.real_name %}{{ user.real_name }}{% else %}{{ user.username }}{% endif %}</h5>
+                <p class="text-muted small">@{{ user.username }}</p>
+                <p class="small mb-0">{% if user.major %}{{ user.major }}{% else %}未设置专业{% endif %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header bg-white"><h5 class="mb-0"><i class="bi bi-info-circle"></i> 个人资料</h5></div>
+            <div class="card-body">
+                <table class="table table-borderless mb-0">
+                    <tr><td class="text-muted" width="100">用户名</td><td>{{ user.username }}</td></tr>
+                    <tr><td class="text-muted">姓名</td><td>{{ user.real_name|default:"未填写" }}</td></tr>
+                    <tr><td class="text-muted">专业</td><td>{{ user.major|default:"未填写" }}</td></tr>
+                    <tr><td class="text-muted">邮箱</td><td>{{ user.email|default:"未填写" }}</td></tr>
+                    <tr><td class="text-muted">手机</td><td>{{ user.phone|default:"未填写" }}</td></tr>
+                </table>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> 学习进度</h5>
+                <a href="{% url 'progress:list' %}" class="btn btn-sm btn-outline-primary">查看全部</a>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-0">在 <a href="{% url 'progress:list' %}">学习进度</a> 页面查看您的选课与学习进度。</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

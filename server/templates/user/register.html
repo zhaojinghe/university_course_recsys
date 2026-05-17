@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}用户注册 - 高校课程推荐系统{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="card-title text-center mb-4"><i class="bi bi-person-plus text-primary"></i> 用户注册</h4>
+                <form method="post" action="{% url 'users:register_submit' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">用户名 <span class="text-danger">*</span></label>
+                        <input type="text" name="username" class="form-control" required placeholder="登录用户名">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">密码 <span class="text-danger">*</span></label>
+                        <input type="password" name="password" class="form-control" required placeholder="请输入密码">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">姓名</label>
+                        <input type="text" name="real_name" class="form-control" placeholder="真实姓名">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">专业</label>
+                        <input type="text" name="major" class="form-control" placeholder="如：计算机科学与技术">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">邮箱</label>
+                        <input type="email" name="email" class="form-control" placeholder="邮箱">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">手机</label>
+                        <input type="text" name="phone" class="form-control" placeholder="手机号">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">注 册</button>
+                </form>
+                <p class="text-center mt-3 mb-0"><a href="{% url 'users:login' %}">已有账号？去登录</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

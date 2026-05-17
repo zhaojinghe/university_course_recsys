@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ exam.title }} - 在线考试{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'exams:list' %}">考试列表</a></li>
+        <li class="breadcrumb-item active">{{ exam.title }}</li>
+    </ol>
+</nav>
+<div class="card mb-4">
+    <div class="card-body">
+        <h5>{{ exam.title }}</h5>
+        <p class="text-muted mb-0">总分 {{ exam.total_score }} 分 · 时长 {{ exam.duration_minutes }} 分钟</p>
+    </div>
+</div>
+<form method="post" action="{% url 'exams:submit' exam.id %}">
+    {% csrf_token %}
+    {% for q in questions %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <p class="fw-bold">{{ forloop.counter }}. {{ q.content }} <span class="text-muted small">({{ q.score }}分)</span></p>
+            {% if q.question_type == 'choice' and q.options_list %}
+            <div class="ms-3">
+                {% for opt in q.options_list %}
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="q_{{ q.id }}" id="q{{ q.id }}_{{ forloop.counter0 }}" value="{{ opt }}">
+                    <label class="form-check-label" for="q{{ q.id }}_{{ forloop.counter0 }}">{{ opt }}</label>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="ms-3">
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="q_{{ q.id }}" value="true" id="q{{ q.id }}_t"><label class="form-check-label" for="q{{ q.id }}_t">对</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="q_{{ q.id }}" value="false" id="q{{ q.id }}_f"><label class="form-check-label" for="q{{ q.id }}_f">错</label></div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">提交答卷</button>
+</form>
+{% endblock %}
